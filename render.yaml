@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: al-rashed-site
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.5
+      - key: SITE_URL
+        sync: false
+      - key: IP_SALT
+        generateValue: true
