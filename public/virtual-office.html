@@ -315,9 +315,14 @@ body { background: var(--ds-page); }
 .vo-login { border: 1px solid var(--vo-line); border-radius: 12px; padding: 20px; background: var(--vo-bg-2); margin-block: 14px; max-width: 660px; }
 .vo-login-title { font-family: var(--ds-font-display); font-size: 20px; font-weight: 400; margin: 0 0 6px; }
 .vo-accounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-block: 12px; }
-.vo-account { text-align: start; font: inherit; background: var(--vo-bg); border: 1px solid var(--vo-line); border-radius: 8px; padding: 10px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.vo-account { position: relative; text-align: start; font: inherit; background: var(--vo-bg); border: 1px solid var(--vo-line); border-radius: 8px; padding: 10px 12px; padding-inline-start: 40px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-height: 52px; justify-content: center; }
+.vo-account::before { content: ''; position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid var(--vo-line); background: var(--vo-bg); box-sizing: border-box; }
+.vo-account:hover { border-color: var(--vo-gold-2); background: var(--vo-bg-2); }
+.vo-account:focus-visible { outline: 2px solid var(--vo-gold-soft); outline-offset: 1px; }
 .vo-account span { font-size: 11px; color: var(--vo-ink-3); }
-.vo-account.is-on { border-color: var(--vo-gold); box-shadow: 0 0 0 2px var(--vo-gold-soft); }
+.vo-account.is-on { border-color: var(--vo-gold); background: var(--vo-gold-soft); box-shadow: 0 0 0 2px var(--vo-gold-soft); }
+.vo-account.is-on::before { border-color: var(--vo-gold); background: var(--vo-gold); box-shadow: inset 0 0 0 3px var(--vo-bg); }
+.vo-account strong { font-size: 14px; }
 .vo-login-form { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
 .vo-login-form .vo-field { width: 140px; }
 
@@ -433,6 +438,26 @@ body { background: var(--ds-page); }
   .vo-topbar { flex-direction: column; align-items: flex-start; }
   .vo-bar-row { grid-template-columns: 88px 1fr 30px; }
   .vo-member-card { flex-direction: column; }
+  .vo-login { padding: 14px 12px; border-radius: 12px; margin-block: 10px; }
+  .vo-accounts { grid-template-columns: 1fr; gap: 6px; margin-block: 10px; }
+  .vo-account { min-height: 44px; padding-block: 7px; padding-inline-start: 38px; }
+  .vo-account strong { font-size: 13.5px; }
+  .vo-account span { font-size: 10.5px; }
+  .vo-login-form { flex-direction: column; align-items: stretch; gap: 8px; position: sticky; bottom: 0; background: var(--vo-bg-2); padding-block: 8px; margin-bottom: -4px; }
+  .vo-login-form .vo-field { width: 100%; }
+  .vo-login-form .vo-btn { width: 100%; min-height: 50px; font-size: 15.5px; letter-spacing: .01em; }
+  .vo-input { min-height: 44px; font-size: 16px; }
+  .vo-login-title { font-size: 18px; margin-bottom: 2px; }
+  .vo-login-logo { width: 56px; margin-bottom: 4px; }
+  .vo-login .vo-muted { font-size: 12px; margin-block: 4px 0; }
+  .vo-app.vo-root { margin-top: 0; gap: 10px; }
+  .vo-nav { flex-wrap: wrap; overflow-x: visible; row-gap: 4px; }
+  .vo-nav-item { padding: 7px 9px; font-size: 12.5px; }
+  .vo-topbar { flex-direction: column; align-items: stretch; gap: 8px; }
+  .vo-topbar-id { flex-wrap: wrap; }
+  .vo-topbar-actions { justify-content: flex-start; }
+  .ds-header h1 { font-size: 22px; }
+  .ds-header .ds-intro { font-size: 13px; }
 }
 
 /* neutralise host spacing between app blocks */
@@ -10593,7 +10618,7 @@ body{background:#f4efec;padding:24px 16px;font-family:"KMR Melange Grotesk",-app
           intro: lang === "ar" ? db.meta.company.tagline : "Integrated engineering supervision"
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "vo-app", children: !store.user ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Login, { lang, store }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "vo-app vo-root", children: !store.user ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Login, { lang, store }) : /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "vo-topbar", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "vo-topbar-id", children: [
             /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("img", { className: "vo-topbar-logo", src: LOGO, alt: "AL-RASHED" }),
@@ -10643,7 +10668,7 @@ body{background:#f4efec;padding:24px 16px;font-family:"KMR Melange Grotesk",-app
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("img", { className: "vo-login-logo", src: LOGO, alt: "AL-RASHED" }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h3", { className: "vo-login-title", children: t(lang, "loginTitle") }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "vo-muted", children: t(lang, "loginHint") }),
-      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "vo-accounts", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: `vo-account${picked === a.id ? " is-on" : ""}`, onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "vo-accounts", children: accounts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: `vo-account${picked === a.id ? " is-on" : ""}`, "aria-pressed": picked === a.id, onClick: () => {
         setPicked(a.id);
         setErr("");
       }, children: [
