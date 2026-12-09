@@ -37,12 +37,12 @@ function login({ settings, csrf, error }) {
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/admin.css">
+<link rel="stylesheet" href="/css/admin.css?v=2">
 </head>
 <body class="admin-login">
 <main class="login-card">
   <div class="login-card__brand">
-    <span class="login-card__mark" aria-hidden="true"></span>
+    <img class="login-card__mark" src="/img/logo.jpg" width="939" height="782" alt="" aria-hidden="true" decoding="async">
     <h1>${esc(settings.site_name)}</h1>
     <p>لوحة التحكم</p>
   </div>
@@ -82,13 +82,13 @@ function layout({ settings, title, active, content, user }) {
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/admin.css">
+<link rel="stylesheet" href="/css/admin.css?v=2">
 </head>
 <body class="admin">
 <header class="admin-bar">
   <div class="admin-bar__inner">
     <a class="admin-bar__brand" href="/admin">
-      <span class="admin-bar__mark" aria-hidden="true"></span>
+      <img class="admin-bar__mark" src="/img/logo.jpg" width="939" height="782" alt="" aria-hidden="true" decoding="async">
       <span>${esc(settings.site_name)}</span>
     </a>
     <nav class="admin-nav" aria-label="قائمة اللوحة">

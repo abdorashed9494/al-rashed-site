@@ -66,12 +66,10 @@ h2 {
   margin-bottom: 24px;
 }
 .login-card__mark {
-  display: inline-block;
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid var(--gold);
-  transform: rotate(45deg);
-  margin-bottom: 16px;
+  display: block;
+  width: 60px;
+  height: auto;
+  margin: 0 auto 16px;
 }
 .login-card__brand h1 {
   font-size: 1.15rem;
@@ -137,10 +135,8 @@ h2 {
   font-size: 0.95rem;
 }
 .admin-bar__mark {
-  width: 16px;
-  height: 16px;
-  border: 1.4px solid var(--gold);
-  transform: rotate(45deg);
+  width: 24px;
+  height: auto;
   display: inline-block;
 }
 .admin-nav {
