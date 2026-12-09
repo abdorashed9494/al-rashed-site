@@ -377,6 +377,35 @@ async function handle(req, res) {
     });
   }
 
+  // ---- virtual office (single-file app, served as-is) ----
+  if (pathname === '/virtual-office' || pathname === '/virtual-office/') {
+    let officeHtml;
+    try {
+      officeHtml = fs.readFileSync(path.join(PUBLIC_DIR, 'virtual-office.html'));
+    } catch {
+      return notFound(req, res, nonce);
+    }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.setHeader(
+      'Content-Security-Policy',
+      [
+        "default-src 'none'",
+        "script-src 'unsafe-inline'",
+        "style-src 'unsafe-inline'",
+        "img-src 'self' data:",
+        "font-src 'self' data:",
+        "connect-src 'self'",
+        "form-action 'none'",
+        "base-uri 'none'",
+        "frame-ancestors 'none'"
+      ].join('; ')
+    );
+    res.statusCode = 200;
+    if (method === 'HEAD') return res.end();
+    return res.end(officeHtml);
+  }
+
   // ---- public pages ----
   const data = pageData();
   const base = baseUrl(req);
