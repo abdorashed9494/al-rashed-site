@@ -348,6 +348,15 @@ ol {
   color: var(--gold);
   flex: none;
 }
+.brand__logo {
+  height: 48px;
+  width: auto;
+  flex: none;
+  display: block;
+}
+.brand__logo--footer {
+  height: 58px;
+}
 .brand__text {
   display: flex;
   flex-direction: column;
@@ -1407,6 +1416,12 @@ body.nav-open .nav-toggle span:nth-child(3) {
 @media (max-width: 900px) {
   :root {
     --header-h: 68px;
+  }
+  .brand__logo {
+    height: 40px;
+  }
+  .brand__logo--footer {
+    height: 52px;
   }
   .header__phone {
     display: none;

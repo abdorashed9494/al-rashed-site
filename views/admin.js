@@ -35,7 +35,8 @@ function login({ settings, csrf, error }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دخول لوحة التحكم | ${esc(settings.site_name)}</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body class="admin-login">
@@ -79,7 +80,8 @@ function layout({ settings, title, active, content, user }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | لوحة التحكم</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body class="admin">

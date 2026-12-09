@@ -19,6 +19,10 @@ function stars(count) {
   return Array.from({ length: n }, () => '<span aria-hidden="true">★</span>').join('');
 }
 
+function brandLogo(modifier) {
+  return `<img class="brand__logo${modifier ? ` ${modifier}` : ''}" src="/img/logo.jpg" width="939" height="782" alt="" decoding="async">`;
+}
+
 function brandMark() {
   return `<svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
       <path d="M24 2.5 45.5 24 24 45.5 2.5 24Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -93,8 +97,8 @@ function layout(opts) {
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(og)}">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/img/favicon.svg">
+<link rel="icon" href="/img/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/tajawal-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibmplexsansarabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
@@ -105,7 +109,7 @@ ${structuredData ? `<script type="application/ld+json" nonce="${nonce}">${JSON.s
 <header class="site-header" id="site-header">
   <div class="container header__inner">
     <a class="brand" href="/" aria-label="${esc(settings.site_name)} — الصفحة الرئيسية">
-      ${brandMark()}
+      ${brandLogo()}
       <span class="brand__text">
         <strong>${esc(settings.site_short)}</strong>
         <small>للاستشارات الهندسية</small>
@@ -134,7 +138,7 @@ ${content}
   <div class="container footer__grid">
     <div class="footer__brand">
       <div class="brand brand--footer">
-        ${brandMark()}
+        ${brandLogo('brand__logo--footer')}
         <span class="brand__text"><strong>${esc(settings.site_short)}</strong><small>للاستشارات الهندسية</small></span>
       </div>
       <p class="footer__note">${esc(settings.footer_note)}</p>

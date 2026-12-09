@@ -339,7 +339,7 @@ async function handle(req, res) {
     }
   }
   if (pathname === '/favicon.ico') {
-    if (serveStatic(req, res, 'favicon.svg', path.join(PUBLIC_DIR, 'img'))) return;
+    if (serveStatic(req, res, 'favicon-64.png', path.join(PUBLIC_DIR, 'img'))) return;
     res.writeHead(204);
     return res.end();
   }
