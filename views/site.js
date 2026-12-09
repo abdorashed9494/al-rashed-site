@@ -101,7 +101,7 @@ function layout(opts) {
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/tajawal-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibmplexsansarabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=2">
 ${structuredData ? `<script type="application/ld+json" nonce="${nonce}">${JSON.stringify(structuredData)}</script>` : ''}
 </head>
 <body class="${esc(bodyClass)}">
